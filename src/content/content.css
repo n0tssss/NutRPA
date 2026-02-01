@@ -1,0 +1,3423 @@
+/* NutRPA 编辑器样式 */
+#nut-rpa-app {
+    all: initial;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    color: #cdd6f4;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+}
+#nut-rpa-app * {
+    box-sizing: border-box;
+}
+
+/* 状态提示条 */
+#nut-rpa-app .status-bar {
+    pointer-events: auto;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #1e1e2e 0%, #313244 100%);
+    color: #cdd6f4;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    border: 1px solid #45475a;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 600px;
+    animation: status-slide-in 0.3s ease-out;
+}
+@keyframes status-slide-in {
+    from {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+#nut-rpa-app .status-bar .cancel-btn {
+    padding: 6px 14px;
+    background: #f38ba8;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+#nut-rpa-app .status-bar .cancel-btn:hover {
+    background: #eba0ac;
+}
+
+/* 底部工具条 */
+#nut-rpa-app .toolbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #1e1e2e 0%, #181825 100%);
+    border-top: 1px solid #313244;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+#nut-rpa-app .toolbar button {
+    padding: 6px 12px;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    background: #313244;
+    color: #cdd6f4;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+#nut-rpa-app .toolbar button:hover {
+    background: #45475a;
+    border-color: #585b70;
+}
+#nut-rpa-app .toolbar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#nut-rpa-app .toolbar button.active {
+    background: #89b4fa;
+    color: #1e1e2e;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .toolbar button.close-btn {
+    background: #f38ba8;
+    border-color: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .toolbar button.close-btn:hover {
+    background: #eba0ac;
+}
+#nut-rpa-app .toolbar button.add-btn {
+    background: #a6e3a1;
+    border-color: #a6e3a1;
+    color: #1e1e2e;
+}
+#nut-rpa-app .toolbar button.add-btn:hover {
+    background: #b4f5a1;
+}
+#nut-rpa-app .toolbar-spacer {
+    flex: 1;
+}
+
+/* 展开后的完整面板 */
+#nut-rpa-app .full-panel {
+    pointer-events: auto;
+    display: flex;
+    height: 320px;
+    background: #181825;
+    border-top: 1px solid #313244;
+}
+
+/* 侧边栏 - 操作库 */
+#nut-rpa-app .sidebar {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #313244;
+    padding: 10px;
+    background: #1e1e2e;
+}
+#nut-rpa-app .sidebar h4 {
+    margin: 0 0 8px;
+    padding: 2px 6px;
+    font-size: 14px;
+    color: #89b4fa;
+    flex-shrink: 0;
+}
+#nut-rpa-app .search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    background: #11111b;
+    color: #cdd6f4;
+    font-size: 12px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .search-input::placeholder {
+    color: #6c7086;
+}
+#nut-rpa-app .search-input:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .op-list {
+    flex: 1;
+    overflow-y: auto;
+}
+#nut-rpa-app .category {
+    margin-bottom: 10px;
+}
+#nut-rpa-app .cat-title {
+    font-size: 11px;
+    color: #6c7086;
+    padding: 4px 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+#nut-rpa-app .cat-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 4px;
+}
+#nut-rpa-app .op-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    background: #313244;
+    border-radius: 6px;
+    cursor: grab;
+    font-size: 11px;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+}
+#nut-rpa-app .op-item:hover {
+    background: #45475a;
+    border-color: #585b70;
+}
+#nut-rpa-app .op-item:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
+#nut-rpa-app .op-icon {
+    font-size: 13px;
+}
+#nut-rpa-app .op-label {
+    white-space: nowrap;
+}
+
+/* 画布区域 */
+#nut-rpa-app .canvas {
+    flex: 1;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 300px;
+}
+#nut-rpa-app .canvas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .canvas-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #a6adc8;
+}
+#nut-rpa-app .canvas-header h4 small {
+    font-weight: normal;
+    color: #6c7086;
+    font-size: 11px;
+}
+#nut-rpa-app .canvas-actions {
+    display: flex;
+    gap: 6px;
+}
+#nut-rpa-app .canvas-actions button {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .canvas-actions .run-btn {
+    background: #a6e3a1;
+    color: #1e1e2e;
+}
+#nut-rpa-app .canvas-actions .run-btn:hover {
+    background: #b4f5a1;
+}
+#nut-rpa-app .canvas-actions .run-btn:disabled {
+    background: #585b70;
+    color: #6c7086;
+}
+#nut-rpa-app .canvas-actions .pause-btn {
+    background: #f9e2af;
+    color: #1e1e2e;
+}
+#nut-rpa-app .canvas-actions .resume-btn {
+    background: #89b4fa;
+    color: #1e1e2e;
+}
+#nut-rpa-app .canvas-actions .stop-btn {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .steps-list {
+    flex: 1;
+    background: #11111b;
+    border-radius: 8px;
+    border: 1px solid #313244;
+    overflow-y: auto;
+}
+#nut-rpa-app .step-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #313244;
+    font-size: 12px;
+    cursor: grab;
+    transition: all 0.15s;
+}
+#nut-rpa-app .step-row:last-child {
+    border-bottom: none;
+}
+#nut-rpa-app .step-row:hover {
+    background: #1e1e2e;
+}
+#nut-rpa-app .step-row.dragging {
+    opacity: 0.5;
+    background: #313244;
+}
+#nut-rpa-app .step-row.drag-over {
+    background: #313244;
+    border-top: 2px solid #89b4fa;
+}
+#nut-rpa-app .step-row.unconfigured {
+    background: rgba(243, 139, 168, 0.15);
+    border-left: 3px solid #f38ba8;
+}
+#nut-rpa-app .step-row.highlight-error {
+    animation: highlight-flash 0.5s ease-in-out 3;
+    background: rgba(243, 139, 168, 0.3) !important;
+}
+@keyframes highlight-flash {
+    0%,
+    100% {
+        background: rgba(243, 139, 168, 0.15);
+    }
+    50% {
+        background: rgba(243, 139, 168, 0.4);
+    }
+}
+#nut-rpa-app .step-row.disabled {
+    opacity: 0.5;
+    background: rgba(108, 112, 134, 0.1);
+}
+#nut-rpa-app .step-row.running {
+    background: rgba(137, 180, 250, 0.15);
+    border-left: 3px solid #89b4fa;
+    animation: pulse 1s infinite;
+}
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+#nut-rpa-app .step-handle {
+    color: #6c7086;
+    font-size: 10px;
+    cursor: grab;
+    user-select: none;
+}
+#nut-rpa-app .step-num {
+    color: #6c7086;
+    font-size: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+#nut-rpa-app .step-icon {
+    font-size: 14px;
+}
+#nut-rpa-app .step-name {
+    font-weight: 500;
+    min-width: 60px;
+}
+#nut-rpa-app .step-desc {
+    flex: 1;
+    color: #a6e3a1;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#nut-rpa-app .step-desc.warn {
+    color: #f38ba8;
+}
+#nut-rpa-app .step-btns {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+#nut-rpa-app .step-row:hover .step-btns {
+    opacity: 1;
+}
+#nut-rpa-app .step-btns button {
+    padding: 3px 6px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .step-btns button:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+#nut-rpa-app .step-btns button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .empty-hint {
+    text-align: center;
+    color: #6c7086;
+    padding: 40px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+#nut-rpa-app .empty-hint .empty-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+#nut-rpa-app .empty-hint small {
+    color: #585b70;
+    display: block;
+    margin-top: 8px;
+}
+
+/* 右侧面板 */
+#nut-rpa-app .right-panel {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #313244;
+    background: #1e1e2e;
+}
+#nut-rpa-app .panel-tabs {
+    display: flex;
+    border-bottom: 1px solid #313244;
+    flex-shrink: 0;
+}
+#nut-rpa-app .panel-tabs button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .panel-tabs button:hover {
+    color: #cdd6f4;
+}
+#nut-rpa-app .panel-tabs button.active {
+    color: #89b4fa;
+    background: #313244;
+}
+#nut-rpa-app .logs-panel,
+#nut-rpa-app .vars-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+#nut-rpa-app .log-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    background: #11111b;
+}
+#nut-rpa-app .log-entry.success {
+    border-left: 2px solid #a6e3a1;
+}
+#nut-rpa-app .log-entry.error {
+    border-left: 2px solid #f38ba8;
+    background: rgba(243, 139, 168, 0.1);
+}
+#nut-rpa-app .log-entry.running {
+    border-left: 2px solid #89b4fa;
+    background: rgba(137, 180, 250, 0.1);
+}
+#nut-rpa-app .log-entry.skipped {
+    border-left: 2px solid #6c7086;
+    opacity: 0.7;
+}
+#nut-rpa-app .log-icon {
+    flex-shrink: 0;
+}
+#nut-rpa-app .log-step {
+    color: #6c7086;
+    flex-shrink: 0;
+}
+#nut-rpa-app .log-label {
+    font-weight: 500;
+    flex-shrink: 0;
+}
+#nut-rpa-app .log-message {
+    color: #a6adc8;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#nut-rpa-app .log-error {
+    color: #f38ba8;
+    flex: 1;
+}
+#nut-rpa-app .log-duration {
+    color: #6c7086;
+    flex-shrink: 0;
+}
+#nut-rpa-app .var-entry {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: #11111b;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+#nut-rpa-app .var-name {
+    color: #89b4fa;
+    font-weight: 500;
+}
+#nut-rpa-app .var-value {
+    color: #a6e3a1;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 添加操作菜单 */
+#nut-rpa-app .add-menu {
+    pointer-events: auto;
+    position: absolute;
+    bottom: 52px;
+    right: 12px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    max-height: 400px;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+#nut-rpa-app .add-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #313244;
+    font-weight: 500;
+}
+#nut-rpa-app .add-menu-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    overflow-y: auto;
+}
+#nut-rpa-app .menu-category {
+    min-width: 140px;
+}
+#nut-rpa-app .menu-cat-title {
+    font-size: 10px;
+    color: #6c7086;
+    padding: 4px 8px;
+    border-bottom: 1px solid #313244;
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+#nut-rpa-app .menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+#nut-rpa-app .menu-items button {
+    padding: 6px 10px;
+    border: none;
+    background: transparent;
+    color: #cdd6f4;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 4px;
+    font-size: 11px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .menu-items button:hover {
+    background: #313244;
+}
+
+/* 元素库面板 */
+#nut-rpa-app .element-lib {
+    pointer-events: auto;
+    position: absolute;
+    bottom: 52px;
+    left: 12px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    width: 420px;
+    max-height: 450px;
+    display: flex;
+    flex-direction: column;
+}
+#nut-rpa-app .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid #313244;
+}
+#nut-rpa-app .panel-header h4 {
+    margin: 0;
+    font-size: 14px;
+}
+#nut-rpa-app .element-lib .search-input {
+    margin: 10px;
+    width: calc(100% - 20px);
+}
+#nut-rpa-app .close-small {
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+}
+#nut-rpa-app .close-small:hover {
+    color: #f38ba8;
+    background: rgba(243, 139, 168, 0.1);
+}
+#nut-rpa-app .elements-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px 10px;
+}
+#nut-rpa-app .element-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #313244;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: grab;
+    transition: all 0.15s;
+}
+#nut-rpa-app .element-item:hover {
+    background: #45475a;
+}
+#nut-rpa-app .element-item:active {
+    cursor: grabbing;
+}
+#nut-rpa-app .el-drag-handle {
+    color: #6c7086;
+    font-size: 12px;
+    cursor: grab;
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+#nut-rpa-app .element-main {
+    flex: 1;
+    min-width: 0;
+}
+#nut-rpa-app .element-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+#nut-rpa-app .el-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #cdd6f4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#nut-rpa-app .el-tag {
+    font-size: 10px;
+    color: #89b4fa;
+    background: #11111b;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .element-selector {
+    font-size: 11px;
+    color: #6c7086;
+    font-family: "Consolas", "Monaco", monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: #11111b;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+}
+#nut-rpa-app .element-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .el-btn {
+    padding: 5px 10px;
+    border: none;
+    background: #45475a;
+    color: #cdd6f4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+#nut-rpa-app .el-btn:hover {
+    background: #585b70;
+}
+#nut-rpa-app .el-btn.highlight {
+    background: #89b4fa;
+    color: #1e1e2e;
+}
+#nut-rpa-app .el-btn.highlight:hover {
+    background: #74a8f7;
+}
+#nut-rpa-app .el-btn.edit {
+    background: #f9e2af;
+    color: #1e1e2e;
+}
+#nut-rpa-app .el-btn.edit:hover {
+    background: #f5d88a;
+}
+#nut-rpa-app .el-btn.rename {
+    background: #cba6f7;
+    color: #1e1e2e;
+}
+#nut-rpa-app .el-btn.rename:hover {
+    background: #b794f4;
+}
+#nut-rpa-app .el-btn.use {
+    background: #a6e3a1;
+    color: #1e1e2e;
+}
+#nut-rpa-app .el-btn.use:hover {
+    background: #8fd98a;
+}
+#nut-rpa-app .el-btn.delete {
+    background: #45475a;
+    color: #f38ba8;
+}
+#nut-rpa-app .el-btn.delete:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .element-edit-inline {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+#nut-rpa-app .element-edit-inline input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #89b4fa;
+    border-radius: 4px;
+    background: #11111b;
+    color: #cdd6f4;
+    font-size: 13px;
+}
+#nut-rpa-app .element-edit-inline .confirm-btn {
+    padding: 8px 14px;
+    border: none;
+    background: #a6e3a1;
+    color: #1e1e2e;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+#nut-rpa-app .element-edit-inline .cancel-btn {
+    padding: 8px 14px;
+    border: none;
+    background: #45475a;
+    color: #cdd6f4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* 步骤编辑面板 */
+#nut-rpa-app .step-edit-panel {
+    pointer-events: auto;
+    position: absolute;
+    bottom: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+    width: 380px;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+}
+#nut-rpa-app .step-edit-panel .panel-header h4 {
+    font-size: 15px;
+}
+#nut-rpa-app .edit-form {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#nut-rpa-app .edit-form label {
+    font-size: 11px;
+    color: #a6adc8;
+    margin-bottom: -8px;
+}
+#nut-rpa-app .edit-form label.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+#nut-rpa-app .edit-form label.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+#nut-rpa-app .edit-form input,
+#nut-rpa-app .edit-form select,
+#nut-rpa-app .edit-form textarea {
+    padding: 10px 12px;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    background: #11111b;
+    color: #cdd6f4;
+    font-size: 12px;
+    width: 100%;
+}
+#nut-rpa-app .edit-form input:focus,
+#nut-rpa-app .edit-form select:focus,
+#nut-rpa-app .edit-form textarea:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .edit-form textarea {
+    resize: vertical;
+    font-family: "Consolas", "Monaco", monospace;
+}
+#nut-rpa-app .edit-form small.hint {
+    font-size: 10px;
+    color: #6c7086;
+    line-height: 1.4;
+    margin-top: -8px;
+}
+#nut-rpa-app .edit-form small.hint.element-hint {
+    background: rgba(137, 180, 250, 0.1);
+    padding: 6px 10px;
+    border-radius: 4px;
+    border-left: 2px solid #89b4fa;
+    margin-top: 4px;
+}
+#nut-rpa-app .edit-form .required {
+    color: #f38ba8;
+    font-size: 10px;
+    font-weight: normal;
+}
+#nut-rpa-app .config-section {
+    border-top: 1px solid #313244;
+    padding-top: 12px;
+    margin-top: 4px;
+}
+#nut-rpa-app .config-section .section-title {
+    font-size: 11px;
+    color: #6c7086;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+#nut-rpa-app .element-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#nut-rpa-app .element-select .selected-el {
+    padding: 6px 12px;
+    background: #313244;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #a6e3a1;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#nut-rpa-app .element-select .selected-el.css {
+    color: #89b4fa;
+}
+#nut-rpa-app .element-select .no-el {
+    color: #f38ba8;
+    font-size: 11px;
+}
+#nut-rpa-app .element-select button {
+    padding: 6px 12px;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    background: #313244;
+    color: #cdd6f4;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .element-select button:hover {
+    background: #45475a;
+}
+#nut-rpa-app .edit-actions {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid #313244;
+}
+#nut-rpa-app .edit-actions button {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    background: #313244;
+    color: #cdd6f4;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .edit-actions button.primary {
+    background: #89b4fa;
+    color: #1e1e2e;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .edit-actions button:hover {
+    opacity: 0.9;
+}
+
+/* 元素高亮框 */
+#nut-rpa-app .pick-highlight {
+    position: fixed;
+    border: 3px solid #89b4fa;
+    background: rgba(137, 180, 250, 0.25);
+    pointer-events: none;
+    z-index: 2147483646;
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.5), 0 0 20px rgba(137, 180, 250, 0.4);
+    transition: all 0.05s ease-out;
+}
+
+/* 滚动条样式 */
+#nut-rpa-app ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+#nut-rpa-app ::-webkit-scrollbar-track {
+    background: transparent;
+}
+#nut-rpa-app ::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 3px;
+}
+#nut-rpa-app ::-webkit-scrollbar-thumb:hover {
+    background: #585b70;
+}
+
+/* ==================== 元素编辑器样式 ==================== */
+.nut-element-editor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 850px;
+    max-height: 90vh;
+    background: #1e1e2e;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 2147483647;
+    color: #cdd6f4;
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    pointer-events: auto;
+}
+
+.nut-element-editor * {
+    box-sizing: border-box;
+}
+
+.nut-element-editor .ee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #313244;
+    cursor: move;
+    user-select: none;
+}
+
+.nut-element-editor .ee-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #cdd6f4;
+}
+.nut-element-editor .ee-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.nut-element-editor .ee-live-count {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    background: #313244;
+    color: #6c7086;
+}
+.nut-element-editor .ee-live-count.success {
+    background: rgba(166, 227, 161, 0.2);
+    color: #a6e3a1;
+}
+.nut-element-editor .ee-live-count.warning {
+    background: rgba(249, 226, 175, 0.2);
+    color: #f9e2af;
+}
+.nut-element-editor .ee-live-count.error {
+    background: rgba(243, 139, 168, 0.2);
+    color: #f38ba8;
+}
+
+.nut-element-editor .ee-close-btn {
+    background: none;
+    border: none;
+    color: #6c7086;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+.nut-element-editor .ee-close-btn:hover {
+    background: #313244;
+    color: #f38ba8;
+}
+
+.nut-element-editor .ee-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+}
+
+.nut-element-editor .ee-name-section {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.nut-element-editor .ee-name-row {
+    flex: 1;
+}
+.nut-element-editor .ee-name-row label {
+    display: block;
+    margin-bottom: 6px;
+    color: #a6adc8;
+    font-size: 12px;
+}
+.nut-element-editor .ee-name-section input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    color: #cdd6f4;
+    font-size: 14px;
+}
+.nut-element-editor .ee-name-section input:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+.nut-element-editor .ee-repick-btn {
+    padding: 10px 16px;
+    background: #45475a;
+    border: none;
+    border-radius: 6px;
+    color: #cdd6f4;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+.nut-element-editor .ee-repick-btn:hover {
+    background: #585b70;
+}
+.nut-element-editor .ee-repick-btn.active {
+    background: #22c55e;
+    color: #fff;
+    animation: pulse-btn 1s infinite;
+}
+
+.nut-element-editor .ee-required {
+    color: #f38ba8;
+    font-size: 11px;
+}
+
+.nut-element-editor .ee-main-content {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.nut-element-editor .ee-tree-section,
+.nut-element-editor .ee-config-section {
+    flex: 1;
+    background: #181825;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 200px;
+}
+
+.nut-element-editor .ee-section-title {
+    font-size: 12px;
+    color: #a6adc8;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.nut-element-editor .ee-tree-list {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.nut-element-editor .ee-tree-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 12px;
+}
+.nut-element-editor .ee-tree-node:hover {
+    background: #313244;
+}
+.nut-element-editor .ee-tree-node.selected {
+    background: #45475a;
+}
+.nut-element-editor .ee-tree-node.disabled {
+    opacity: 0.5;
+}
+.nut-element-editor .ee-tree-node.target .ee-node-tag {
+    color: #a6e3a1;
+    font-weight: bold;
+}
+
+.nut-element-editor .ee-node-toggle {
+    color: #89b4fa;
+    cursor: pointer;
+}
+.nut-element-editor .ee-node-tag {
+    color: #f9e2af;
+}
+.nut-element-editor .ee-node-id {
+    color: #f38ba8;
+}
+.nut-element-editor .ee-node-class {
+    color: #89b4fa;
+}
+.nut-element-editor .ee-node-text {
+    color: #a6adc8;
+    font-style: italic;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nut-element-editor .ee-target-badge {
+    background: #a6e3a1;
+    color: #1e1e2e;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    margin-left: auto;
+}
+
+/* 属性表格 */
+.nut-element-editor .ee-attr-table {
+    max-height: 220px;
+    overflow-y: auto;
+}
+.nut-element-editor .ee-attr-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 4px;
+    border-bottom: 1px solid #11111b;
+}
+.nut-element-editor .ee-attr-row:last-child {
+    border-bottom: none;
+}
+.nut-element-editor .ee-attr-row.ee-attr-header {
+    background: #11111b;
+    border-radius: 4px 4px 0 0;
+    font-size: 10px;
+    color: #6c7086;
+    text-transform: uppercase;
+    border-bottom: none;
+    margin-bottom: 2px;
+}
+.nut-element-editor .ee-col-check {
+    width: 24px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #89b4fa;
+    flex-shrink: 0;
+}
+.nut-element-editor .ee-col-name {
+    width: 55px;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #a6adc8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.nut-element-editor .ee-col-match {
+    width: 70px;
+    flex-shrink: 0;
+    padding: 4px 6px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 3px;
+    color: #cdd6f4;
+    font-size: 10px;
+}
+.nut-element-editor .ee-col-match:disabled {
+    opacity: 0.5;
+    background: #181825;
+}
+.nut-element-editor .ee-col-value {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 3px;
+    color: #cdd6f4;
+    font-size: 11px;
+    font-family: monospace;
+}
+.nut-element-editor .ee-col-value:disabled {
+    opacity: 0.5;
+    background: #181825;
+}
+.nut-element-editor .ee-col-value:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+.nut-element-editor .ee-tag-value {
+    background: transparent;
+    border: none;
+    color: #f9e2af;
+    padding: 4px 0;
+}
+
+.nut-element-editor .ee-no-attrs {
+    color: #6c7086;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+.nut-element-editor .ee-no-selection {
+    color: #6c7086;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.nut-element-editor .ee-anchor-section {
+    background: #181825;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+.nut-element-editor .ee-anchor-section .ee-section-title label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+.nut-element-editor .ee-anchor-config {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #313244;
+}
+.nut-element-editor .ee-anchor-pick-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: #11111b;
+    border-radius: 6px;
+}
+.nut-element-editor .ee-anchor-info {
+    flex: 1;
+}
+.nut-element-editor .ee-anchor-label {
+    color: #6c7086;
+    font-size: 11px;
+    margin-right: 6px;
+}
+.nut-element-editor .ee-anchor-text {
+    color: #f97316;
+    font-weight: 500;
+}
+.nut-element-editor .ee-anchor-hint {
+    color: #6c7086;
+    font-style: italic;
+    font-size: 12px;
+}
+.nut-element-editor .ee-pick-btn {
+    padding: 8px 16px;
+    background: #f97316;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.nut-element-editor .ee-pick-btn:hover {
+    background: #ea580c;
+}
+.nut-element-editor .ee-pick-btn.active {
+    background: #dc2626;
+    animation: pulse-btn 1s infinite;
+}
+@keyframes pulse-btn {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+.nut-element-editor .ee-anchor-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.nut-element-editor .ee-anchor-row label {
+    width: 70px;
+    color: #a6adc8;
+    font-size: 12px;
+}
+.nut-element-editor .ee-anchor-row input,
+.nut-element-editor .ee-anchor-row select {
+    flex: 1;
+    padding: 6px 10px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 12px;
+}
+.nut-element-editor .ee-anchor-hint-text {
+    padding: 8px 12px;
+    background: rgba(137, 180, 250, 0.1);
+    border-radius: 4px;
+    font-size: 11px;
+    color: #89b4fa;
+    margin-top: 8px;
+}
+
+/* ==================== 元素库面板（重新设计） ==================== */
+.element-lib-panel {
+    pointer-events: auto;
+    position: fixed;
+    left: 20px;
+    bottom: 80px;
+    width: 420px;
+    max-height: 500px;
+    background: #1e1e2e;
+    border: 1px solid #45475a;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    z-index: 2147483647;
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+}
+
+.elp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #313244 0%, #1e1e2e 100%);
+    border-bottom: 1px solid #45475a;
+}
+
+.elp-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #cdd6f4;
+}
+
+.elp-icon {
+    font-size: 16px;
+}
+
+.elp-count {
+    font-size: 11px;
+    font-weight: normal;
+    color: #6c7086;
+    background: #313244;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.elp-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.elp-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #a6e3a1 0%, #94e2d5 100%);
+    color: #1e1e2e;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.elp-add-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(166, 227, 161, 0.3);
+}
+
+.elp-add-btn span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.elp-close {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #6c7086;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.elp-close:hover {
+    background: #45475a;
+    color: #f38ba8;
+}
+
+.elp-search {
+    padding: 12px 16px;
+    border-bottom: 1px solid #313244;
+}
+
+.elp-search input {
+    width: 100%;
+    padding: 10px 14px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    color: #cdd6f4;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.elp-search input:focus {
+    border-color: #89b4fa;
+    box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.15);
+}
+
+.elp-search input::placeholder {
+    color: #6c7086;
+}
+
+.elp-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.elp-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+    background: #313244;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.elp-item:hover {
+    background: #45475a;
+    border-color: #585b70;
+}
+
+.elp-item-editing {
+    background: #45475a;
+}
+
+.elp-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.elp-drag {
+    color: #6c7086;
+    cursor: grab;
+    font-size: 12px;
+    user-select: none;
+}
+
+.elp-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.elp-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cdd6f4;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elp-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.elp-tag {
+    color: #89b4fa;
+    background: rgba(137, 180, 250, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.elp-selector {
+    color: #6c7086;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.elp-item-right {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.elp-match {
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.elp-match-none {
+    background: rgba(243, 139, 168, 0.2);
+    color: #f38ba8;
+}
+
+.elp-match-one {
+    background: rgba(166, 227, 161, 0.2);
+    color: #a6e3a1;
+}
+
+.elp-match-many {
+    background: rgba(249, 226, 175, 0.2);
+    color: #f9e2af;
+}
+
+.elp-item-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.elp-btn {
+    padding: 4px 8px;
+    background: #45475a;
+    border: none;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.elp-btn:hover {
+    background: #585b70;
+}
+
+.elp-btn-use {
+    background: #89b4fa;
+    color: #1e1e2e;
+}
+
+.elp-btn-use:hover {
+    background: #b4befe;
+}
+
+.elp-btn-del {
+    color: #f38ba8;
+}
+
+.elp-btn-del:hover {
+    background: rgba(243, 139, 168, 0.2);
+}
+
+/* 编辑模式 */
+.elp-item-edit {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.elp-item-edit input {
+    width: 100%;
+    padding: 8px 12px;
+    background: #1e1e2e;
+    border: 1px solid #89b4fa;
+    border-radius: 6px;
+    color: #cdd6f4;
+    font-size: 13px;
+    outline: none;
+}
+
+.elp-item-edit-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.elp-btn-confirm {
+    padding: 6px 16px;
+    background: #a6e3a1;
+    border: none;
+    border-radius: 4px;
+    color: #1e1e2e;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.elp-btn-cancel {
+    padding: 6px 16px;
+    background: #45475a;
+    border: none;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* 空状态 */
+.elp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.elp-empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+.elp-empty-text {
+    font-size: 14px;
+    color: #cdd6f4;
+    margin-bottom: 6px;
+}
+
+.elp-empty-hint {
+    font-size: 12px;
+    color: #6c7086;
+}
+
+/* 底部提示 */
+.elp-footer {
+    padding: 10px 16px;
+    border-top: 1px solid #313244;
+    background: #181825;
+}
+
+.elp-tip {
+    font-size: 11px;
+    color: #6c7086;
+}
+
+.nut-element-editor .ee-preview-section {
+    background: #181825;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+.nut-element-editor .ee-preview-section.collapsed {
+    padding: 8px 12px;
+}
+.nut-element-editor .ee-preview-section .ee-section-title.ee-clickable {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+}
+.nut-element-editor .ee-preview-section .ee-section-title.ee-clickable:hover {
+    color: #cdd6f4;
+}
+.nut-element-editor .ee-preview-hint {
+    font-size: 10px;
+    color: #585b70;
+    font-weight: normal;
+}
+.nut-element-editor .ee-preview-content {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #313244;
+}
+.nut-element-editor .ee-preview-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.nut-element-editor .ee-preview-row:last-child {
+    margin-bottom: 0;
+}
+.nut-element-editor .ee-preview-row .ee-label {
+    width: 50px;
+    color: #6c7086;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+.nut-element-editor .ee-preview-row code {
+    flex: 1;
+    background: #11111b;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 10px;
+    color: #a6e3a1;
+    word-break: break-all;
+}
+
+.nut-element-editor .ee-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid #313244;
+}
+.nut-element-editor .ee-cancel-btn {
+    padding: 10px 20px;
+    background: #45475a;
+    border: none;
+    border-radius: 6px;
+    color: #cdd6f4;
+    cursor: pointer;
+}
+.nut-element-editor .ee-cancel-btn:hover {
+    background: #585b70;
+}
+.nut-element-editor .ee-save-btn {
+    padding: 10px 24px;
+    background: #89b4fa;
+    border: none;
+    border-radius: 6px;
+    color: #1e1e2e;
+    font-weight: 500;
+    cursor: pointer;
+}
+.nut-element-editor .ee-save-btn:hover {
+    background: #b4befe;
+}
+
+/* ==================== 新版四栏布局样式 ==================== */
+
+/* 底部工具条 */
+#nut-rpa-app .toolbar-tabs {
+    display: flex;
+    gap: 2px;
+    background: #11111b;
+    padding: 2px;
+    border-radius: 6px;
+}
+#nut-rpa-app .toolbar-tabs button {
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+}
+#nut-rpa-app .toolbar-tabs button.active {
+    background: #313244;
+    color: #89b4fa;
+}
+#nut-rpa-app .toolbar-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+#nut-rpa-app .toolbar-actions .run-btn {
+    background: #a6e3a1;
+    color: #1e1e2e;
+    border-color: #a6e3a1;
+}
+#nut-rpa-app .toolbar-actions .run-btn:hover {
+    background: #b4f5a1;
+}
+#nut-rpa-app .toolbar-actions .run-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#nut-rpa-app .toolbar-actions .save-btn {
+    background: #89b4fa;
+    color: #1e1e2e;
+    border-color: #89b4fa;
+}
+
+/* 四栏布局（纯百分比，不用flex） */
+#nut-rpa-app .full-panel {
+    height: 380px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* 第一栏：操作栏（12%） */
+#nut-rpa-app .ops-sidebar {
+    width: 12%;
+    height: 100%;
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: top;
+    border-right: 1px solid #313244;
+    background: #1e1e2e;
+    overflow: hidden;
+}
+#nut-rpa-app .sidebar-header {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #89b4fa;
+    border-bottom: 1px solid #313244;
+    flex-shrink: 0;
+}
+#nut-rpa-app .sidebar-search {
+    margin: 8px;
+    padding: 6px 10px;
+    background: #11111b;
+    border: 1px solid #313244;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 11px;
+}
+#nut-rpa-app .sidebar-search:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .ops-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 8px 8px;
+}
+#nut-rpa-app .ops-category {
+    margin-bottom: 8px;
+}
+#nut-rpa-app .ops-cat-title {
+    font-size: 10px;
+    color: #6c7086;
+    padding: 4px 4px 2px;
+    font-weight: 600;
+}
+#nut-rpa-app .ops-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+#nut-rpa-app .ops-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    height: 44px;
+    padding: 4px 4px;
+    background: #11111b;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.15s;
+    text-align: center;
+}
+#nut-rpa-app .ops-item:hover {
+    background: #313244;
+}
+#nut-rpa-app .ops-icon {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+#nut-rpa-app .ops-label {
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+/* 第二栏：流程栏（58%） */
+#nut-rpa-app .flow-panel {
+    width: 58%;
+    height: 100%;
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: top;
+    border-right: 1px solid #313244;
+    overflow: hidden;
+}
+#nut-rpa-app .flow-content,
+#nut-rpa-app .elements-content,
+#nut-rpa-app .table-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    background: #11111b;
+}
+#nut-rpa-app .content-toolbar {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    background: #1e1e2e;
+    border-bottom: 1px solid #313244;
+}
+#nut-rpa-app .content-toolbar .search-input {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 11px;
+    margin-bottom: 0;
+}
+#nut-rpa-app .add-btn-sm {
+    padding: 5px 10px;
+    background: #a6e3a1;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#nut-rpa-app .add-btn-sm:hover {
+    background: #b4f5a1;
+}
+
+/* 步骤卡片 - 更紧凑 */
+#nut-rpa-app .steps-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: flex-start;
+}
+#nut-rpa-app .step-card {
+    width: 110px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: grab;
+    transition: all 0.15s;
+}
+#nut-rpa-app .step-card:hover {
+    border-color: #45475a;
+}
+#nut-rpa-app .step-card.drag-over {
+    border-color: #89b4fa;
+    box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.3);
+}
+#nut-rpa-app .step-card.unconfigured {
+    border-color: #f38ba8;
+    background: rgba(243, 139, 168, 0.08);
+}
+#nut-rpa-app .step-card.disabled {
+    opacity: 0.5;
+}
+#nut-rpa-app .step-card.running {
+    border-color: #89b4fa;
+    animation: card-pulse 1s infinite;
+}
+@keyframes card-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(137, 180, 250, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.1);
+    }
+}
+#nut-rpa-app .card-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+#nut-rpa-app .card-num {
+    width: 16px;
+    height: 16px;
+    background: #313244;
+    border-radius: 3px;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #89b4fa;
+}
+#nut-rpa-app .card-title {
+    font-size: 10px;
+    font-weight: 500;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#nut-rpa-app .card-icon {
+    font-size: 20px;
+    text-align: center;
+    margin: 4px 0;
+}
+#nut-rpa-app .card-desc {
+    font-size: 9px;
+    color: #a6e3a1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 2px 0;
+}
+#nut-rpa-app .card-desc.warn {
+    color: #f38ba8;
+}
+#nut-rpa-app .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+#nut-rpa-app .step-card:hover .card-actions {
+    opacity: 1;
+}
+#nut-rpa-app .card-actions button {
+    padding: 2px 4px;
+    border: none;
+    background: #313244;
+    color: #6c7086;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 9px;
+}
+#nut-rpa-app .card-actions button:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+#nut-rpa-app .card-actions button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+
+/* 元素列表 - 卡片形式 */
+#nut-rpa-app .elements-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0;
+}
+#nut-rpa-app .element-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #313244;
+    border-radius: 6px;
+    transition: all 0.15s;
+    cursor: pointer;
+    max-width: 100%;
+}
+#nut-rpa-app .element-item:hover {
+    background: #45475a;
+}
+#nut-rpa-app .el-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+#nut-rpa-app .element-item .el-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #cdd6f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+#nut-rpa-app .element-item .el-tag {
+    font-size: 10px;
+    color: #6c7086;
+    white-space: nowrap;
+}
+#nut-rpa-app .el-btns {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    margin-left: 4px;
+}
+#nut-rpa-app .element-item:hover .el-btns {
+    opacity: 1;
+}
+#nut-rpa-app .el-btns button {
+    padding: 2px 4px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 11px;
+    border-radius: 3px;
+}
+#nut-rpa-app .el-btns button:hover {
+    background: #585b70;
+    color: #cdd6f4;
+}
+#nut-rpa-app .el-btns button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+
+/* 表格 - 紧凑 */
+#nut-rpa-app .table-select-sm {
+    flex: 1;
+    padding: 5px 8px;
+    background: #11111b;
+    border: 1px solid #313244;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 11px;
+}
+#nut-rpa-app .table-wrapper-sm {
+    background: #1e1e2e;
+    border-radius: 4px;
+    overflow: hidden;
+}
+#nut-rpa-app .data-table-sm {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+#nut-rpa-app .data-table-sm th,
+#nut-rpa-app .data-table-sm td {
+    padding: 4px 6px;
+    border-bottom: 1px solid #313244;
+    text-align: left;
+}
+#nut-rpa-app .data-table-sm th {
+    background: #181825;
+    color: #89b4fa;
+    font-weight: 500;
+}
+#nut-rpa-app .cell-input-sm {
+    width: 100%;
+    padding: 2px 4px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cdd6f4;
+    font-size: 10px;
+}
+#nut-rpa-app .cell-input-sm:focus {
+    outline: none;
+    border-color: #89b4fa;
+    background: #11111b;
+}
+#nut-rpa-app .table-actions-sm {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: #181825;
+}
+#nut-rpa-app .table-actions-sm button {
+    padding: 3px 8px;
+    background: #313244;
+    border: none;
+    border-radius: 3px;
+    color: #cdd6f4;
+    font-size: 10px;
+    cursor: pointer;
+}
+#nut-rpa-app .table-actions-sm button:hover {
+    background: #45475a;
+}
+#nut-rpa-app .row-action {
+    width: 24px;
+    text-align: center;
+}
+#nut-rpa-app .del-row-btn {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #6c7086;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1;
+}
+#nut-rpa-app .del-row-btn:hover {
+    background: #f38ba8;
+    color: #fff;
+}
+#nut-rpa-app .add-btn-sm.danger {
+    background: #45475a;
+    color: #f38ba8;
+}
+#nut-rpa-app .add-btn-sm.danger:hover {
+    background: #f38ba8;
+    color: #fff;
+}
+
+/* 第三栏：变量栏（10%） */
+#nut-rpa-app .vars-panel {
+    width: 15% !important;
+    height: 100%;
+    display: inline-flex !important;
+    flex-direction: column;
+    vertical-align: top;
+    border-right: 1px solid #313244;
+    background: #1e1e2e;
+    overflow: hidden;
+}
+#nut-rpa-app .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #313244;
+    font-size: 12px;
+    font-weight: 500;
+    color: #89b4fa;
+}
+#nut-rpa-app .panel-header.small {
+    padding: 6px 12px;
+    font-size: 10px;
+    color: #6c7086;
+    background: #181825;
+}
+#nut-rpa-app .panel-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: #313244;
+    color: #cdd6f4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#nut-rpa-app .panel-btn:hover {
+    background: #45475a;
+}
+#nut-rpa-app .vars-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+#nut-rpa-app .var-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #11111b;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+#nut-rpa-app .var-item:hover {
+    background: #181825;
+}
+#nut-rpa-app .var-item.small {
+    padding: 4px 8px;
+    font-size: 10px;
+}
+#nut-rpa-app .var-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .var-info {
+    flex: 1;
+    min-width: 0;
+}
+#nut-rpa-app .var-item .var-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cdd6f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+#nut-rpa-app .var-item .var-value {
+    font-size: 11px;
+    color: #a6adc8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #181825;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+#nut-rpa-app .var-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+#nut-rpa-app .var-item:hover .var-actions {
+    opacity: 1;
+}
+#nut-rpa-app .var-actions button {
+    padding: 2px 4px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 10px;
+    border-radius: 3px;
+}
+#nut-rpa-app .var-actions button:hover {
+    background: #313244;
+    color: #cdd6f4;
+}
+#nut-rpa-app .var-actions button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .runtime-vars {
+    border-top: 1px solid #313244;
+    margin-top: 8px;
+}
+
+/* 中间主内容区域 */
+#nut-rpa-app .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 400px;
+}
+
+/* 流程页面 */
+#nut-rpa-app .flow-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#nut-rpa-app .op-bar {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-bottom: 1px solid #313244;
+    background: #1e1e2e;
+}
+#nut-rpa-app .op-bar .search-input {
+    margin-bottom: 8px;
+    max-width: 200px;
+}
+#nut-rpa-app .op-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-height: 100px;
+    overflow-y: auto;
+}
+#nut-rpa-app .op-category {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+#nut-rpa-app .cat-label {
+    font-size: 10px;
+    color: #6c7086;
+    white-space: nowrap;
+    padding-top: 4px;
+}
+#nut-rpa-app .op-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#nut-rpa-app .op-chip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 8px;
+    background: #313244;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+}
+#nut-rpa-app .op-chip:hover {
+    background: #45475a;
+    border-color: #585b70;
+}
+#nut-rpa-app .op-chip:active {
+    transform: scale(0.95);
+}
+
+/* 流程步骤画布 */
+#nut-rpa-app .steps-canvas {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    background: #11111b;
+}
+#nut-rpa-app .steps-header {
+    font-size: 12px;
+    color: #6c7086;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#nut-rpa-app .steps-header small {
+    color: #585b70;
+}
+
+/* 卡片式步骤 */
+#nut-rpa-app .steps-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+}
+#nut-rpa-app .step-card {
+    width: 140px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: grab;
+    transition: all 0.15s;
+    position: relative;
+}
+#nut-rpa-app .step-card:hover {
+    border-color: #45475a;
+    background: #232330;
+}
+#nut-rpa-app .step-card.dragging {
+    opacity: 0.5;
+}
+#nut-rpa-app .step-card.drag-over {
+    border-color: #89b4fa;
+    box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.3);
+}
+#nut-rpa-app .step-card.unconfigured {
+    border-color: #f38ba8;
+    background: rgba(243, 139, 168, 0.08);
+}
+#nut-rpa-app .step-card.disabled {
+    opacity: 0.5;
+}
+#nut-rpa-app .step-card.running {
+    border-color: #89b4fa;
+    animation: card-pulse 1s infinite;
+}
+@keyframes card-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(137, 180, 250, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(137, 180, 250, 0.1);
+    }
+}
+#nut-rpa-app .card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+#nut-rpa-app .card-num {
+    width: 18px;
+    height: 18px;
+    background: #313244;
+    border-radius: 4px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #89b4fa;
+}
+#nut-rpa-app .card-title {
+    font-size: 11px;
+    font-weight: 500;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#nut-rpa-app .card-icon {
+    font-size: 24px;
+    text-align: center;
+    margin: 8px 0;
+}
+#nut-rpa-app .card-desc {
+    font-size: 10px;
+    color: #a6e3a1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px 0;
+}
+#nut-rpa-app .card-desc.warn {
+    color: #f38ba8;
+}
+#nut-rpa-app .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+#nut-rpa-app .step-card:hover .card-actions {
+    opacity: 1;
+}
+#nut-rpa-app .card-actions button {
+    padding: 3px 6px;
+    border: none;
+    background: #313244;
+    color: #6c7086;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+}
+#nut-rpa-app .card-actions button:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+#nut-rpa-app .card-actions button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+
+/* 空状态 */
+#nut-rpa-app .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #6c7086;
+    text-align: center;
+    width: 100%;
+}
+#nut-rpa-app .empty-state .empty-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+#nut-rpa-app .empty-state .add-btn {
+    margin-top: 16px;
+    padding: 8px 16px;
+    background: #89b4fa;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+#nut-rpa-app .empty-state .add-btn:hover {
+    background: #b4befe;
+}
+#nut-rpa-app .empty-hint.small {
+    padding: 20px 12px;
+    font-size: 11px;
+}
+
+/* 元素页面 */
+#nut-rpa-app .elements-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px;
+}
+#nut-rpa-app .page-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .page-header .search-input {
+    flex: 1;
+    margin-bottom: 0;
+}
+#nut-rpa-app .page-header .add-btn {
+    padding: 8px 14px;
+    background: #a6e3a1;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+}
+#nut-rpa-app .page-header .add-btn:hover {
+    background: #b4f5a1;
+}
+#nut-rpa-app .elements-list {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+    overflow-y: auto;
+}
+#nut-rpa-app .element-card {
+    width: 180px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.15s;
+}
+#nut-rpa-app .element-card:hover {
+    border-color: #45475a;
+    background: #232330;
+}
+#nut-rpa-app .el-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#nut-rpa-app .el-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+#nut-rpa-app .el-tag {
+    font-size: 10px;
+    color: #6c7086;
+    background: #313244;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+#nut-rpa-app .el-match {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #a6e3a1;
+    color: #1e1e2e;
+}
+#nut-rpa-app .el-match.match-none {
+    background: #f38ba8;
+}
+#nut-rpa-app .el-match.match-many {
+    background: #f9e2af;
+}
+#nut-rpa-app .el-selector {
+    font-size: 10px;
+    color: #6c7086;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 8px;
+    font-family: monospace;
+}
+#nut-rpa-app .el-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+#nut-rpa-app .element-card:hover .el-actions {
+    opacity: 1;
+}
+#nut-rpa-app .el-actions button {
+    flex: 1;
+    padding: 4px;
+    border: none;
+    background: #313244;
+    color: #6c7086;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+}
+#nut-rpa-app .el-actions button:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+#nut-rpa-app .el-actions button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+
+/* 表格页面 */
+#nut-rpa-app .table-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px;
+}
+#nut-rpa-app .table-select {
+    padding: 8px 12px;
+    background: #11111b;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    color: #cdd6f4;
+    font-size: 12px;
+    min-width: 180px;
+}
+#nut-rpa-app .table-select:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .export-btn {
+    padding: 8px 14px;
+    background: #89b4fa;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+#nut-rpa-app .export-btn:hover {
+    background: #b4befe;
+}
+#nut-rpa-app .table-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 12px;
+}
+#nut-rpa-app .table-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .table-toolbar button {
+    padding: 6px 12px;
+    background: #313244;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    color: #cdd6f4;
+    cursor: pointer;
+    font-size: 11px;
+}
+#nut-rpa-app .table-toolbar button:hover {
+    background: #45475a;
+}
+#nut-rpa-app .table-toolbar button.danger {
+    color: #f38ba8;
+}
+#nut-rpa-app .table-toolbar button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+#nut-rpa-app .table-wrapper {
+    flex: 1;
+    overflow: auto;
+    background: #11111b;
+    border: 1px solid #313244;
+    border-radius: 6px;
+}
+#nut-rpa-app .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+#nut-rpa-app .data-table th,
+#nut-rpa-app .data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #313244;
+    text-align: left;
+}
+#nut-rpa-app .data-table th {
+    background: #1e1e2e;
+    color: #89b4fa;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+}
+#nut-rpa-app .data-table .row-num {
+    width: 40px;
+    text-align: center;
+    color: #6c7086;
+}
+#nut-rpa-app .data-table .row-actions {
+    width: 50px;
+    text-align: center;
+}
+#nut-rpa-app .data-table .col-label-input,
+#nut-rpa-app .data-table .cell-input {
+    width: 100%;
+    padding: 4px 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #cdd6f4;
+    font-size: 11px;
+}
+#nut-rpa-app .data-table .col-label-input:hover,
+#nut-rpa-app .data-table .cell-input:hover {
+    background: #181825;
+}
+#nut-rpa-app .data-table .col-label-input:focus,
+#nut-rpa-app .data-table .cell-input:focus {
+    outline: none;
+    border-color: #89b4fa;
+    background: #181825;
+}
+#nut-rpa-app .table-footer {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #6c7086;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* 第四栏：日志栏（20%） */
+#nut-rpa-app .logs-sidebar {
+    width: 15% !important;
+    height: 100%;
+    display: inline-flex !important;
+    flex-direction: column;
+    vertical-align: top;
+    background: #1e1e2e;
+    overflow: hidden;
+}
+#nut-rpa-app .logs-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+}
+#nut-rpa-app .logs-list .log-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    font-size: 10px;
+    background: #11111b;
+}
+#nut-rpa-app .logs-list .log-entry.success {
+    border-left: 2px solid #a6e3a1;
+}
+#nut-rpa-app .logs-list .log-entry.error {
+    border-left: 2px solid #f38ba8;
+    background: rgba(243, 139, 168, 0.1);
+}
+#nut-rpa-app .logs-list .log-entry.running {
+    border-left: 2px solid #89b4fa;
+    background: rgba(137, 180, 250, 0.1);
+}
+#nut-rpa-app .logs-list .log-icon {
+    flex-shrink: 0;
+    font-size: 10px;
+}
+#nut-rpa-app .logs-list .log-step {
+    color: #6c7086;
+    flex-shrink: 0;
+}
+#nut-rpa-app .logs-list .log-label {
+    font-weight: 500;
+    flex-shrink: 0;
+}
+#nut-rpa-app .logs-list .log-msg {
+    color: #a6adc8;
+    flex: 1 1 100%;
+    word-break: break-all;
+    white-space: pre-wrap;
+    margin-top: 2px;
+}
+#nut-rpa-app .logs-list .log-err {
+    color: #f38ba8;
+    flex: 1 1 100%;
+    word-break: break-all;
+    white-space: pre-wrap;
+    margin-top: 2px;
+}
+
+/* 运行时浮动日志 */
+#nut-rpa-app .running-logs-float {
+    pointer-events: auto;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    max-height: 200px;
+    background: rgba(30, 30, 46, 0.9);
+    border: 1px solid #313244;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    z-index: 2147483647;
+    animation: float-in 0.3s ease-out;
+}
+@keyframes float-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#nut-rpa-app .float-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(49, 50, 68, 0.8);
+    border-bottom: 1px solid #313244;
+    font-size: 12px;
+    font-weight: 500;
+    color: #89b4fa;
+}
+#nut-rpa-app .stop-btn-sm {
+    padding: 4px 10px;
+    background: #f38ba8;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+#nut-rpa-app .stop-btn-sm:hover {
+    background: #eba0ac;
+}
+#nut-rpa-app .float-logs {
+    max-height: 140px;
+    overflow-y: auto;
+    padding: 8px;
+}
+#nut-rpa-app .float-log {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    background: rgba(17, 17, 27, 0.6);
+}
+#nut-rpa-app .float-log.success {
+    border-left: 2px solid #a6e3a1;
+}
+#nut-rpa-app .float-log.error {
+    border-left: 2px solid #f38ba8;
+    background: rgba(243, 139, 168, 0.15);
+}
+#nut-rpa-app .float-log.running {
+    border-left: 2px solid #89b4fa;
+    background: rgba(137, 180, 250, 0.15);
+}
+#nut-rpa-app .float-err {
+    color: #f38ba8;
+    font-size: 10px;
+}
+
+/* 空状态 - 小尺寸 */
+#nut-rpa-app .empty-state.small {
+    padding: 20px 10px;
+    font-size: 11px;
+}
+#nut-rpa-app .empty-state.small .empty-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+/* 弹窗 */
+#nut-rpa-app .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2147483647;
+    pointer-events: auto;
+}
+#nut-rpa-app .modal-content {
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90vw;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: modal-in 0.2s ease-out;
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+}
+#nut-rpa-app .modal-content.small {
+    width: 320px;
+}
+@keyframes modal-in {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+#nut-rpa-app .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #313244;
+    font-weight: 500;
+    cursor: move;
+    user-select: none;
+}
+#nut-rpa-app .modal-header button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: #313244;
+    color: #cdd6f4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+#nut-rpa-app .modal-header button:hover {
+    background: #45475a;
+}
+#nut-rpa-app .modal-body {
+    padding: 20px;
+}
+#nut-rpa-app .form-group {
+    margin-bottom: 16px;
+}
+#nut-rpa-app .form-group:last-child {
+    margin-bottom: 0;
+}
+#nut-rpa-app .form-group label {
+    display: block;
+    font-size: 12px;
+    color: #a6adc8;
+    margin-bottom: 6px;
+}
+#nut-rpa-app .form-group input,
+#nut-rpa-app .form-group select,
+#nut-rpa-app .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: #11111b;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    color: #cdd6f4;
+    font-size: 13px;
+    pointer-events: auto;
+}
+#nut-rpa-app .form-group select {
+    cursor: pointer;
+    -webkit-appearance: menulist;
+    appearance: menulist;
+}
+#nut-rpa-app .form-group input:focus,
+#nut-rpa-app .form-group select:focus,
+#nut-rpa-app .form-group textarea:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+#nut-rpa-app .form-group textarea {
+    resize: vertical;
+    font-family: monospace;
+}
+#nut-rpa-app .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #313244;
+}
+#nut-rpa-app .modal-footer button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+#nut-rpa-app .modal-footer button:first-child {
+    background: #313244;
+    color: #cdd6f4;
+}
+#nut-rpa-app .modal-footer button:first-child:hover {
+    background: #45475a;
+}
+#nut-rpa-app .modal-footer button.primary {
+    background: #89b4fa;
+    color: #1e1e2e;
+    font-weight: 500;
+}
+#nut-rpa-app .modal-footer button.primary:hover {
+    background: #b4befe;
+}
+
+/* 竖向步骤列表 */
+#nut-rpa-app .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+#nut-rpa-app .step-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 4px;
+    cursor: grab;
+    transition: all 0.15s;
+    font-size: 12px;
+}
+#nut-rpa-app .step-row:hover {
+    border-color: #45475a;
+    background: #232330;
+}
+#nut-rpa-app .step-row.dragging {
+    opacity: 0.5;
+}
+#nut-rpa-app .step-row.drop-before {
+    position: relative;
+}
+#nut-rpa-app .step-row.drop-before::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #89b4fa;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(137, 180, 250, 0.6);
+}
+#nut-rpa-app .step-row.drop-after {
+    position: relative;
+}
+#nut-rpa-app .step-row.drop-after::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #89b4fa;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(137, 180, 250, 0.6);
+}
+#nut-rpa-app .step-row.unconfigured {
+    border-color: #f38ba8;
+    background: rgba(243, 139, 168, 0.08);
+}
+#nut-rpa-app .step-row.disabled {
+    opacity: 0.5;
+}
+#nut-rpa-app .step-row.running {
+    border-color: #89b4fa;
+    animation: row-pulse 1s infinite;
+}
+@keyframes row-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(137, 180, 250, 0.4); }
+    50% { box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.15); }
+}
+/* 块控制样式 */
+#nut-rpa-app .step-row.is-block-start {
+    border-left: 3px solid #89b4fa;
+    background: rgba(137, 180, 250, 0.08);
+}
+#nut-rpa-app .step-row.is-block-middle {
+    border-left: 3px solid #f9e2af;
+    background: rgba(249, 226, 175, 0.08);
+}
+#nut-rpa-app .step-row.is-block-end {
+    border-left: 3px solid #a6e3a1;
+    background: rgba(166, 227, 161, 0.08);
+}
+#nut-rpa-app .step-num {
+    width: 20px;
+    height: 18px;
+    background: #313244;
+    border-radius: 3px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #89b4fa;
+    flex-shrink: 0;
+}
+#nut-rpa-app .step-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .step-label {
+    color: #cdd6f4;
+    font-weight: 500;
+    flex-shrink: 0;
+    min-width: 60px;
+}
+#nut-rpa-app .step-desc {
+    color: #6c7086;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#nut-rpa-app .step-desc.warn {
+    color: #f38ba8;
+}
+#nut-rpa-app .step-delay {
+    color: #6c7086;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+#nut-rpa-app .step-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+}
+#nut-rpa-app .step-row:hover .step-actions {
+    opacity: 1;
+}
+#nut-rpa-app .step-actions button {
+    padding: 2px 5px;
+    border: none;
+    background: #313244;
+    color: #6c7086;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 10px;
+}
+#nut-rpa-app .step-actions button:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+#nut-rpa-app .step-actions button.danger:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+}
+/* 多选样式 */
+#nut-rpa-app .step-row.selected {
+    background: rgba(137, 180, 250, 0.15);
+    border-color: #89b4fa;
+}
+/* 缩进指示器 */
+#nut-rpa-app .step-indent {
+    display: flex;
+    flex-shrink: 0;
+}
+#nut-rpa-app .indent-line {
+    width: 16px;
+    height: 100%;
+    border-left: 1px solid #45475a;
+    margin-left: 7px;
+}
+
+/* ==================== 右键菜单 ==================== */
+#nut-rpa-app .context-menu {
+    position: fixed;
+    z-index: 99999;
+    min-width: 180px;
+    background: #1e1e2e;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 4px 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    font-size: 13px;
+    pointer-events: auto;
+}
+#nut-rpa-app .ctx-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #cdd6f4;
+    transition: background 0.15s;
+}
+#nut-rpa-app .ctx-item:hover {
+    background: #313244;
+}
+#nut-rpa-app .ctx-item.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+#nut-rpa-app .ctx-item.danger {
+    color: #f38ba8;
+}
+#nut-rpa-app .ctx-item.danger:hover {
+    background: rgba(243, 139, 168, 0.15);
+}
+#nut-rpa-app .ctx-icon {
+    margin-right: 10px;
+    width: 16px;
+    text-align: center;
+}
+#nut-rpa-app .ctx-shortcut {
+    margin-left: auto;
+    font-size: 11px;
+    color: #6c7086;
+}
+#nut-rpa-app .ctx-arrow {
+    margin-left: auto;
+    font-size: 10px;
+    color: #6c7086;
+}
+#nut-rpa-app .ctx-divider {
+    height: 1px;
+    background: #45475a;
+    margin: 4px 8px;
+}
+/* 子菜单 */
+#nut-rpa-app .ctx-submenu {
+    position: relative;
+}
+#nut-rpa-app .ctx-submenu-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: 150px;
+    background: #1e1e2e;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 4px 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+#nut-rpa-app .ctx-submenu:hover .ctx-submenu-content {
+    display: block;
+}
+
+/* ==================== 高亮动画 ==================== */
+@keyframes nut-rpa-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.01);
+    }
+}

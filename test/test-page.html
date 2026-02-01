@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutRPA 测试页面</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #89b4fa;
+    }
+    h2 {
+      color: #555;
+      margin: 30px 0 15px;
+      font-size: 18px;
+    }
+    .section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    label {
+      font-weight: 500;
+      min-width: 80px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    textarea,
+    select {
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 200px;
+    }
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #89b4fa;
+    }
+    button {
+      padding: 10px 20px;
+      background: #89b4fa;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #7aa8f0;
+      transform: translateY(-1px);
+    }
+    button.secondary {
+      background: #a6e3a1;
+    }
+    button.danger {
+      background: #f38ba8;
+    }
+    .clickable {
+      padding: 15px;
+      background: #e8f4ff;
+      border: 2px dashed #89b4fa;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .clickable:hover {
+      background: #d0e8ff;
+    }
+    .clickable.clicked {
+      background: #a6e3a1;
+      border-color: #7bc96f;
+    }
+    .hover-target {
+      padding: 15px;
+      background: #fff3e0;
+      border: 2px solid #ffb74d;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .hover-target:hover {
+      background: #ffb74d;
+      color: white;
+      transform: scale(1.05);
+    }
+    .draggable {
+      width: 100px;
+      height: 100px;
+      background: #89b4fa;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+    .drop-zone {
+      width: 150px;
+      height: 150px;
+      border: 3px dashed #ccc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+    }
+    .drop-zone.dragover {
+      border-color: #89b4fa;
+      background: #e8f4ff;
+    }
+    .drop-zone.dropped {
+      background: #a6e3a1;
+      border-style: solid;
+      border-color: #7bc96f;
+      color: #333;
+    }
+    .scroll-section {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .scroll-content {
+      height: 800px;
+      background: linear-gradient(to bottom, #e8f4ff, #fce4ec);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .hidden-element {
+      display: none;
+      padding: 15px;
+      background: #a6e3a1;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .loading {
+      display: none;
+      padding: 15px;
+      background: #f9e2af;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .loading.show {
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #f5f5f5;
+    }
+    .list-item {
+      padding: 10px 15px;
+      background: #f5f5f5;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+    #output {
+      padding: 15px;
+      background: #1e1e2e;
+      color: #a6e3a1;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      min-height: 100px;
+      margin-top: 10px;
+    }
+    .counter {
+      font-size: 48px;
+      font-weight: bold;
+      color: #89b4fa;
+    }
+    #timer {
+      font-size: 24px;
+      color: #f38ba8;
+    }
+  </style>
+</head>
+<body>
+  <h1>🥜 NutRPA 测试页面</h1>
+  <p>使用此页面测试 NutRPA 的各种自动化功能</p>
+
+  <h2>1. 点击操作</h2>
+  <div class="section">
+    <div class="row">
+      <button id="btn-click" onclick="handleClick()">点击我</button>
+      <button id="btn-dblclick" ondblclick="handleDblClick()">双击我</button>
+      <button id="btn-right" oncontextmenu="handleRightClick(event)">右键点击</button>
+      <span id="click-result"></span>
+    </div>
+    <div class="row">
+      <div class="clickable" id="clickable-area" onclick="this.classList.toggle('clicked'); this.textContent = this.classList.contains('clicked') ? '已点击！' : '可点击区域'">
+        可点击区域
+      </div>
+    </div>
+  </div>
+
+  <h2>2. 悬停效果</h2>
+  <div class="section">
+    <div class="row">
+      <div class="hover-target" id="hover-area">
+        悬停在我上面
+      </div>
+    </div>
+  </div>
+
+  <h2>3. 输入操作</h2>
+  <div class="section">
+    <div class="row">
+      <label>文本输入：</label>
+      <input type="text" id="text-input" placeholder="请输入文本..." />
+    </div>
+    <div class="row">
+      <label>密码输入：</label>
+      <input type="password" id="password-input" placeholder="请输入密码..." />
+    </div>
+    <div class="row">
+      <label>邮箱输入：</label>
+      <input type="email" id="email-input" placeholder="example@email.com" />
+    </div>
+    <div class="row">
+      <label>多行文本：</label>
+      <textarea id="textarea-input" rows="3" placeholder="请输入多行文本..."></textarea>
+    </div>
+    <div class="row">
+      <label>下拉选择：</label>
+      <select id="select-input">
+        <option value="">请选择...</option>
+        <option value="option1">选项一</option>
+        <option value="option2">选项二</option>
+        <option value="option3">选项三</option>
+      </select>
+    </div>
+    <div class="row">
+      <button onclick="clearInputs()">清空所有</button>
+      <button class="secondary" onclick="fillInputs()">填充示例</button>
+    </div>
+  </div>
+
+  <h2>4. 按键测试</h2>
+  <div class="section">
+    <div class="row">
+      <label>按键监听：</label>
+      <input type="text" id="key-input" placeholder="聚焦后按任意键..." onkeydown="showKey(event)" />
+      <span id="key-result"></span>
+    </div>
+  </div>
+
+  <h2>5. 数据提取</h2>
+  <div class="section">
+    <div class="row">
+      <span id="text-content">这是一段可提取的文本内容</span>
+    </div>
+    <div class="row">
+      <a href="https://example.com" id="link-element" data-id="12345" data-name="测试链接">
+        带属性的链接
+      </a>
+    </div>
+    <div class="row">
+      <input type="text" id="value-input" value="这是预设的值" />
+    </div>
+    
+    <h3 style="margin-top: 20px;">表格数据</h3>
+    <table id="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>名称</th>
+          <th>价格</th>
+          <th>状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>产品A</td><td>¥99.00</td><td>在售</td></tr>
+        <tr><td>2</td><td>产品B</td><td>¥199.00</td><td>缺货</td></tr>
+        <tr><td>3</td><td>产品C</td><td>¥299.00</td><td>在售</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 20px;">列表数据</h3>
+    <div id="list-container">
+      <div class="list-item" data-index="0">列表项 1</div>
+      <div class="list-item" data-index="1">列表项 2</div>
+      <div class="list-item" data-index="2">列表项 3</div>
+      <div class="list-item" data-index="3">列表项 4</div>
+      <div class="list-item" data-index="4">列表项 5</div>
+    </div>
+  </div>
+
+  <h2>6. 滚动测试</h2>
+  <div class="section">
+    <div class="scroll-section" id="scroll-area">
+      <div class="scroll-content">
+        <div id="scroll-top">顶部元素</div>
+        <div id="scroll-middle" style="background: #89b4fa; color: white; padding: 10px; border-radius: 4px;">
+          中间元素 - 滚动到这里
+        </div>
+        <div id="scroll-bottom">底部元素</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>7. 等待测试</h2>
+  <div class="section">
+    <div class="row">
+      <button onclick="showDelayed()">延迟显示元素</button>
+      <button onclick="hideDelayed()">延迟隐藏元素</button>
+      <button onclick="resetDelayed()">重置</button>
+    </div>
+    <div class="loading" id="loading-element">加载中...</div>
+    <div class="hidden-element" id="delayed-element">
+      🎉 我是延迟显示的元素！
+    </div>
+  </div>
+
+  <h2>8. 拖拽测试</h2>
+  <div class="section">
+    <div class="row" style="gap: 50px;">
+      <div class="draggable" id="drag-source" draggable="true" ondragstart="handleDragStart(event)">
+        拖拽我
+      </div>
+      <div class="drop-zone" id="drop-target" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+        放置区域
+      </div>
+    </div>
+  </div>
+
+  <h2>9. 计数器</h2>
+  <div class="section">
+    <div class="row" style="justify-content: center; gap: 20px;">
+      <button onclick="decrementCounter()">-</button>
+      <span class="counter" id="counter">0</span>
+      <button onclick="incrementCounter()">+</button>
+    </div>
+    <div class="row" style="justify-content: center;">
+      <button class="secondary" onclick="resetCounter()">重置</button>
+    </div>
+  </div>
+
+  <h2>10. 计时器</h2>
+  <div class="section">
+    <div class="row" style="justify-content: center;">
+      <span id="timer">00:00:00</span>
+    </div>
+    <div class="row" style="justify-content: center; gap: 10px;">
+      <button onclick="startTimer()">开始</button>
+      <button onclick="pauseTimer()">暂停</button>
+      <button class="danger" onclick="resetTimer()">重置</button>
+    </div>
+  </div>
+
+  <h2>11. 控制台输出</h2>
+  <div class="section">
+    <div class="row">
+      <button onclick="logMessage('info')">Info</button>
+      <button onclick="logMessage('warn')" class="secondary">Warn</button>
+      <button onclick="logMessage('error')" class="danger">Error</button>
+      <button onclick="clearOutput()">清空</button>
+    </div>
+    <div id="output"></div>
+  </div>
+
+  <h2>12. 底部标记（用于滚动测试）</h2>
+  <div class="section" id="bottom-section">
+    <p id="bottom-marker">🎯 你已经滚动到了页面底部！</p>
+  </div>
+
+  <script>
+    // 点击处理
+    function handleClick() {
+      document.getElementById('click-result').textContent = '✅ 单击成功！时间: ' + new Date().toLocaleTimeString();
+    }
+    function handleDblClick() {
+      document.getElementById('click-result').textContent = '✅ 双击成功！时间: ' + new Date().toLocaleTimeString();
+    }
+    function handleRightClick(e) {
+      e.preventDefault();
+      document.getElementById('click-result').textContent = '✅ 右键成功！时间: ' + new Date().toLocaleTimeString();
+    }
+
+    // 输入处理
+    function clearInputs() {
+      document.querySelectorAll('input, textarea, select').forEach(el => {
+        if (el.type !== 'button' && el.type !== 'submit') {
+          el.value = '';
+        }
+      });
+    }
+    function fillInputs() {
+      document.getElementById('text-input').value = '测试文本';
+      document.getElementById('password-input').value = 'password123';
+      document.getElementById('email-input').value = 'test@example.com';
+      document.getElementById('textarea-input').value = '这是多行文本\n第二行\n第三行';
+      document.getElementById('select-input').value = 'option2';
+    }
+
+    // 按键显示
+    function showKey(e) {
+      const mods = [];
+      if (e.ctrlKey) mods.push('Ctrl');
+      if (e.altKey) mods.push('Alt');
+      if (e.shiftKey) mods.push('Shift');
+      if (e.metaKey) mods.push('Meta');
+      const keyStr = mods.length ? mods.join('+') + '+' + e.key : e.key;
+      document.getElementById('key-result').textContent = '按下: ' + keyStr;
+    }
+
+    // 延迟显示/隐藏
+    function showDelayed() {
+      document.getElementById('loading-element').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('loading-element').classList.remove('show');
+        document.getElementById('delayed-element').style.display = 'block';
+      }, 2000);
+    }
+    function hideDelayed() {
+      document.getElementById('loading-element').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('loading-element').classList.remove('show');
+        document.getElementById('delayed-element').style.display = 'none';
+      }, 2000);
+    }
+    function resetDelayed() {
+      document.getElementById('loading-element').classList.remove('show');
+      document.getElementById('delayed-element').style.display = 'none';
+    }
+
+    // 拖拽
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', 'dragged');
+    }
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.target.classList.add('dragover');
+    }
+    function handleDragLeave(e) {
+      e.target.classList.remove('dragover');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      e.target.classList.remove('dragover');
+      e.target.classList.add('dropped');
+      e.target.textContent = '✅ 放置成功!';
+    }
+
+    // 计数器
+    let count = 0;
+    function incrementCounter() {
+      count++;
+      document.getElementById('counter').textContent = count;
+    }
+    function decrementCounter() {
+      count--;
+      document.getElementById('counter').textContent = count;
+    }
+    function resetCounter() {
+      count = 0;
+      document.getElementById('counter').textContent = count;
+    }
+
+    // 计时器
+    let timerInterval = null;
+    let seconds = 0;
+    function formatTime(s) {
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        seconds++;
+        document.getElementById('timer').textContent = formatTime(seconds);
+      }, 1000);
+    }
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    function resetTimer() {
+      pauseTimer();
+      seconds = 0;
+      document.getElementById('timer').textContent = formatTime(seconds);
+    }
+
+    // 控制台输出
+    function logMessage(type) {
+      const output = document.getElementById('output');
+      const time = new Date().toLocaleTimeString();
+      const messages = {
+        info: `[${time}] ℹ️ 这是一条信息日志`,
+        warn: `[${time}] ⚠️ 这是一条警告日志`,
+        error: `[${time}] ❌ 这是一条错误日志`
+      };
+      output.textContent += messages[type] + '\n';
+      output.scrollTop = output.scrollHeight;
+    }
+    function clearOutput() {
+      document.getElementById('output').textContent = '';
+    }
+  </script>
+</body>
+</html>

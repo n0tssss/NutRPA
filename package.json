@@ -1,0 +1,28 @@
+{
+  "name": "nut-rpa",
+  "version": "0.1.0",
+  "description": "NutRPA - 新一代浏览器自动化插件，可视化拖拽搭建流程，无需编码",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --mode development",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0",
+    "pinia": "^2.1.7",
+    "@vue-flow/core": "^1.33.5"
+  },
+  "devDependencies": {
+    "vite": "^5.2.11",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@samrum/vite-plugin-web-extension": "^5.1.0",
+    "typescript": "~5.6.2",
+    "vue-tsc": "^2.0.6",
+    "@types/chrome": "^0.0.268",
+    "tailwindcss": "^3.4.11",
+    "postcss": "^8.4.38",
+    "autoprefixer": "^10.4.19"
+  }
+}
